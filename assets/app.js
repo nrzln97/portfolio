@@ -21,7 +21,7 @@ sn.onclick=()=>{sound=!sound;store.set('sound',sound?'on':'off');sn.setAttribute
 document.addEventListener('click',e=>{if(e.target.closest('button,.btn,nav a'))beep()});
 
 /* command bar */
-const pages={home:'index.html',about:'about.html',education:'education.html',work:'work.html',rasayang:'rasayang.html',gesture:'gesture.html',masak:'masak.html',qualities:'qualities.html',contact:'contact.html',design:'design.html'};
+const pages={home:'index.html',about:'about.html',education:'education.html',work:'work.html',rasayang:'rasayang.html',gesture:'gesture.html',masak:'masak.html',csiss:'csiss.html',activities:'activities.html',qualities:'qualities.html',contact:'contact.html',design:'design.html'};
 const cmd=$('#cmd'), ci=$('#cmdin'), co=$('#cmdout');
 const openCmd=()=>{cmd.showModal();ci.value='';co.textContent='';ci.focus()};
 $('#cmdbtn').onclick=openCmd;

@@ -104,3 +104,6 @@ footer .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:1
 .photos figure{margin:0;flex:1 1 180px;max-width:300px;min-width:0}
 .photos img{width:100%;height:260px;object-fit:cover;border:2px solid var(--line);border-radius:8px}
 .photos figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
+.act img{width:100%;height:auto;border:2px solid var(--line);border-radius:8px}
+details{border-top:2px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700}
+.grid:has(>[data-tags]){grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
