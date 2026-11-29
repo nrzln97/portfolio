@@ -21,7 +21,7 @@ sn.onclick=()=>{sound=!sound;store.set('sound',sound?'on':'off');sn.setAttribute
 document.addEventListener('click',e=>{if(e.target.closest('button,.btn,nav a'))beep()});
 
 /* command bar */
-const pages={home:'index.html',about:'about.html',education:'education.html',work:'work.html',rasayang:'rasayang.html',qualities:'qualities.html',contact:'contact.html',design:'design.html'};
+const pages={home:'index.html',about:'about.html',education:'education.html',work:'work.html',rasayang:'rasayang.html',gesture:'gesture.html',qualities:'qualities.html',contact:'contact.html',design:'design.html'};
 const cmd=$('#cmd'), ci=$('#cmdin'), co=$('#cmdout');
 const openCmd=()=>{cmd.showModal();ci.value='';co.textContent='';ci.focus()};
 $('#cmdbtn').onclick=openCmd;
@@ -126,3 +126,7 @@ if(f){f.noValidate=true;f.onsubmit=e=>{e.preventDefault();let bad=null;
   $('#msg').textContent=`${P.email?'To: '+P.email+'\n':''}Subject: ${f.reason.value} from ${f.nm.value.trim()}\n\n${f.message.value.trim()}\n\nReply to: ${f.em.value.trim()}`;$('#out').hidden=false;say('Message prepared. Copy it to send.')};
  $('#copy').onclick=()=>{const fb=()=>{getSelection().selectAllChildren($('#msg'));say('Text selected. Press copy on your device.')};navigator.clipboard?navigator.clipboard.writeText($('#msg').textContent).then(()=>say('Copied'),fb):fb()}}
 })();
+
+/* gesture explorer: shows the slide data; it does not use a camera or run the model */
+(function(){const bs=[...document.querySelectorAll('[data-gesture]')],o=document.getElementById('gout');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));o.textContent='Text shown to students: '+b.dataset.gesture+'\nTraining images: '+b.dataset.n})})();
